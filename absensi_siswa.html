@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Absensi Siswa</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f2f2f2;
+            padding: 20px;
+        }
+
+        h2 {
+            text-align: center;
+        }
+
+        .container {
+            background: white;
+            padding: 20px;
+            max-width: 500px;
+            margin: auto;
+            border-radius: 10px;
+        }
+
+        input, select, button {
+            width: 100%;
+            padding: 8px;
+            margin-top: 10px;
+        }
+
+        table {
+            width: 100%;
+            margin-top: 20px;
+            border-collapse: collapse;
+        }
+
+        table, th, td {
+            border: 1px solid black;
+        }
+
+        th, td {
+            text-align: center;
+            padding: 6px;
+        }
+
+        button {
+            background: #4CAF50;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        .hapus {
+            background: red;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Aplikasi Absensi Siswa</h2>
+
+    <input type="text" id="nama" placeholder="Nama Siswa">
+    
+    <select id="status">
+        <option value="">Pilih Keterangan</option>
+        <option value="Hadir">Hadir</option>
+        <option value="Izin">Izin</option>
+        <option value="Sakit">Sakit</option>
+        <option value="Alfa">Alfa</option>
+    </select>
+
+    <button onclick="tambahAbsensi()">Tambah Absensi</button>
+    <button class="hapus" onclick="hapusData()">Hapus Semua</button>
+
+    <table>
+        <thead>
+            <tr>
+                <th>No</th>
+                <th>Nama</th>
+                <th>Keterangan</th>
+            </tr>
+        </thead>
+        <tbody id="dataAbsensi"></tbody>
+    </table>
+</div>
+
+<script>
+    let no = 1;
+
+    function tambahAbsensi() {
+        let nama = document.getElementById("nama").value;
+        let status = document.getElementById("status").value;
+
+        if (nama === "" || status === "") {
+            alert("Nama dan keterangan harus diisi!");
+            return;
+        }
+
+        let tabel = document.getElementById("dataAbsensi");
+        let row = tabel.insertRow();
+
+        row.insertCell(0).innerHTML = no++;
+        row.insertCell(1).innerHTML = nama;
+        row.insertCell(2).innerHTML = status;
+
+        document.getElementById("nama").value = "";
+        document.getElementById("status").value = "";
+    }
+
+    function hapusData() {
+        document.getElementById("dataAbsensi").innerHTML = "";
+        no = 1;
+    }
+</script>
+
+</body>
+</html>
